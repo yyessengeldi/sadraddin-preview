@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SADRADDIN</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&subset=cyrillic,cyrillic-ext&display=swap">
+<link rel="stylesheet" href="d7.css?v=22">
+<link rel="stylesheet" href="flow.css?v=11">
+<link rel="stylesheet" href="mobile.css?v=1">
+</head>
+<!--
+  Шаги покупки и служебные страницы d7 (рисует flow.js по адресу после «#»):
+  #/checkout — оформление мерча · #/order/:id?t= — заказ мерча · #/concert/:id · #/concerts — ближайший концерт
+  #/tickets/:id — выбор зоны · #/tickets/:id/pay — контакты и «К оплате» · #/ticket/:id?t= — билеты с QR
+  #/queue/:id — очередь · #/p/:slug — текстовая страница · #/contacts.
+  Ссылки сервера (<frontBase>#/…) приходят на index.html и переводятся сюда.
+-->
+<body class="flow scrolled">
+<a class="skip" href="#main" data-t="skip">К содержимому</a>
+
+<header class="top" id="top">
+  <nav class="top__l" data-t-al="sections" aria-label="Разделы">
+    <a href="songs.html" data-t="music">Песни</a>
+    <a href="shop.html" data-t="shop">Магазин</a>
+  </nav>
+  <a class="top__mark" href="index.html" data-t-al="toTopAria" aria-label="Sadraddin — на главную"><i class="sar"></i></a>
+  <nav class="top__r" data-t-al="accNav" aria-label="Аккаунт">
+    <a href="account.html" data-t="account">Кабинет</a>
+  </nav>
+</header>
+
+<main id="main" class="page" aria-live="polite"></main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="preview.js"></script>
+<script src="core.js?v=13"></script>
+<script src="ticket-pdf.js?v=4"></script>
+<script src="flow.js?v=17"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-tt="shop">Магазин — Sadraddin</title>
+<meta name="description" content="Официальный мерч Sadraddin: худи, футболки, шоппер, постеры, стикеры и фотокарточки. Доставка по Казахстану.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&subset=cyrillic,cyrillic-ext&display=swap">
+<link rel="stylesheet" href="d7.css?v=22">
+<link rel="stylesheet" href="shop.css?v=8">
+<link rel="stylesheet" href="mobile.css?v=1">
+</head>
+<!--
+  d7 · Магазин (12.12.2026): сетка товаров по референсу пользователя (Dior) —
+  квадратные светлые плитки с вещью по центру, под ними название, строка описания, цена и кружки цветов;
+  сердечко «в избранное» (общее с кабинетом, localStorage sdr_d7_favs), при наведении — вид сзади.
+  Клик — отдельная страница товара (14.12.2026); корзина — панель справа. Прежний вариант с вешалкой — shop-rail.html.
+  Ссылка shop.html#<id товара> (hoodie, tee, bag, poster, stickers, cards) сразу открывает его страницу.
+-->
+<body class="shop-page">
+<a class="skip" href="#main" data-t="skip">К содержимому</a>
+
+<header class="top" id="top">
+  <nav class="top__l" data-t-al="sections" aria-label="Разделы">
+    <a href="songs.html" data-t="music">Песни</a>
+    <a href="shop.html" class="is-here" aria-current="page" data-t="shop">Магазин</a>
+  </nav>
+  <a class="top__mark" href="index.html" data-t-al="toTopAria" aria-label="Sadraddin — на главную"><i class="sar"></i></a>
+  <nav class="top__r" data-t-al="accNav" aria-label="Аккаунт">
+    <a href="account.html#favorites" class="ic" data-t-al="wish" aria-label="Избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="favN"></b></a>
+    <a href="account.html" class="ic" data-t-al="account" aria-label="Кабинет"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></a>
+    <a href="#cart" class="ic" id="cartBtn" data-t-al="cart" aria-label="Корзина"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN"></b></a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- 1 · ШАПКА (13.12.2026: компактная, одно фото; каталог идёт сразу под ней) -->
+  <div id="catalog">
+  <section class="sh-hero">
+    <h1 class="sh-hero__h" data-t="shop">Магазин</h1>
+    <img src="img/p9.jpg" alt="Sadraddin" fetchpriority="high">
+  </section>
+
+  <!-- 2 · ТОВАРЫ -->
+  <section class="sh" id="grid" aria-labelledby="shH">
+    <div class="wrap sh__bar">
+      <h2 class="h2" id="shH" data-t="allMerch">Весь мерч</h2>
+      <div class="tabs" role="group" data-t-al="cats" aria-label="Категории" id="tabs"></div>
+    </div>
+    <ul class="wrap grid" id="list"></ul>
+  </section>
+  </div>
+  <!-- 3 · СТРАНИЦА ТОВАРА (shop.html#<id>): вместо каталога, не панелью -->
+  <section class="pdp wrap" id="pd" aria-labelledby="pdName" hidden>
+    <a class="pdp__back" href="shop.html" id="pdBack">← <span data-t="allMerch">Весь мерч</span></a>
+    <div class="pdp__cols">
+      <div class="pdp__gallery">
+        <div class="pd__img"><img id="pdImg" alt=""></div>
+        <div class="pd__thumbs" id="pdThumbs"></div>
+      </div>
+      <div class="pd__body">
+        <h1 class="pd__name" id="pdName" tabindex="-1"></h1>
+        <p class="pd__sub" id="pdSub"></p>
+        <p class="pd__price num" id="pdPrice"></p>
+        <div id="pdOpts"></div>
+        <p class="err" id="pdErr" role="alert"></p>
+        <div class="pd__act">
+          <button class="btn btn--dark" type="button" id="pdAdd" data-t="addToCart">В корзину</button>
+          <button class="heart heart--big" type="button" id="pdFav" aria-pressed="false" data-t-al="toWish" aria-label="В избранное"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></button>
+        </div>
+        <div class="pd__desc" id="pdDesc"></div>
+        <ul class="pd__info" id="pdInfo"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- КОРЗИНА -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="panel" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartH" aria-hidden="true">
+  <button class="panel__x" type="button" data-close data-t-al="close" aria-label="Закрыть">✕</button>
+  <div class="cart">
+    <h2 class="cart__h" id="cartH" data-t="cart">Корзина</h2>
+    <ul class="cart__list" id="cartList"></ul>
+    <div class="cart__foot" id="cartFoot">
+      <p class="cart__sum"><span data-t="total">Итого</span><b class="num" id="cartSum"></b></p>
+      <p class="cart__note" data-t="deliveryAtCo"></p>
+      <button class="btn btn--dark" type="button" id="checkout" data-t="checkout">Оформить заказ</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="preview.js"></script>
+<script src="core.js?v=13"></script>
+<script src="shop.js?v=3"></script>
+</body>
+</html>

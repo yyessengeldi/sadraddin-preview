@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Ссылки от сервера приходят сюда: /#/order/…, #/ticket/…, #/tickets/…, #/queue/…, #/account.
+     Пока страница не нарисовалась — переводим их на нужную страницу d7. -->
+<script>
+(function () {
+  var h = location.hash;
+  if (!/^#\//.test(h)) return;
+  var p = h.slice(2), go = '';
+  if (/^account(\/|$)/.test(p)) go = 'account.html' + (p.split('/')[1] ? '#' + p.split('/')[1].replace('wish', 'favorites') : '');
+  else if (/^music(\/|$)/.test(p)) go = 'songs.html';
+  else if (/^merch\/[^/?]+/.test(p)) go = 'shop.html#' + p.split('/')[1];
+  else if (/^merch(\/|$)/.test(p)) go = 'shop.html';
+  else if (p && p !== '') go = 'flow.html' + h;
+  if (go) location.replace(go);
+})();
+</script>
+<title data-tt="home">SADRADDIN — официальный сайт</title>
+<meta name="description" content="Официальный сайт Sadraddin: песни, клипы, концерты, мерч и кабинет фаната.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&subset=cyrillic,cyrillic-ext&display=swap">
+<link rel="stylesheet" href="d7.css?v=22">
+<link rel="stylesheet" href="mobile.css?v=1">
+</head>
+<!--
+  Главная (дизайн d7). Блоки: 1 обложка → 2 концерт (только во время продажи на нашем сайте) → 3 клипы-гармошка
+  → 4 три фото-перехода → 5 партнёры → 6 регистрация фанатов → подвал.
+  Данные — GET /api/content: кадры первого экрана (Главная в админке), концерты, клипы, соцсети, страницы.
+-->
+<body class="home">
+<a class="skip" href="#main" data-t="skip">К содержимому</a>
+
+<header class="top" id="top">
+  <nav class="top__l" data-t-al="sections" aria-label="Разделы">
+    <a href="songs.html" data-t="music">Песни</a>
+    <a href="shop.html" data-t="shop">Магазин</a>
+  </nav>
+  <a class="top__mark" href="#hero" data-t-al="toTopAria" aria-label="Sadraddin — на главную"><i class="sar"></i></a>
+  <nav class="top__r" data-t-al="accNav" aria-label="Аккаунт">
+    <a href="account.html" data-t="account">Кабинет</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1 · ОБЛОЖКА. Кадр — из админки (home.heroVideo / heroPhotos / heroPhotoMobile), иначе встроенный -->
+  <section class="hero" id="hero">
+    <picture class="hero__img" id="heroImg">
+      <img src="img/p8.jpg" alt="Sadraddin" fetchpriority="high">
+    </picture>
+    <div class="hero__foot">
+      <h1 class="hero__name" aria-label="Sadraddin"><span>S</span><span>A</span><span>D</span><span>R</span><span>A</span><span>D</span><span>D</span><span>I</span><span>N</span></h1>
+    </div>
+    <a class="hero__cue" href="#clips" data-t-al="scrollDown" aria-label="Листать вниз"><i></i></a>
+  </section>
+
+  <!-- 2 · КОНЦЕРТ. Появляется, только когда на нашем сайте идёт продажа (фаза open / soon / paused) -->
+  <section class="concert" id="concert" hidden></section>
+  <section class="concert poster" id="poster" hidden></section>
+
+  <!-- 3 · КЛИПЫ из админки («Клипы»): открытый — цветной, боковые — ч/б -->
+  <section class="clips" id="clips" hidden>
+    <div class="wrap clips__head"><h2 class="h2" data-t="clips">Клипы</h2></div>
+    <div class="acc" role="list" id="accList"></div>
+  </section>
+
+  <!-- 4 · ТРИ ФОТО-ПЕРЕХОДА -->
+  <section class="photos" id="photos">
+    <div class="wrap photos__grid">
+      <a class="tile" href="songs.html" id="tile1">
+        <img src="img/p4.jpg" alt="" loading="lazy">
+        <span class="tile__label">Песни</span>
+      </a>
+      <a class="tile" href="shop.html" id="tile2">
+        <img src="img/p5.jpg" alt="" loading="lazy">
+        <span class="tile__label">Магазин</span>
+      </a>
+      <a class="tile" href="songs.html#all" id="tile3">
+        <img src="img/p7.jpg" alt="" loading="lazy">
+        <span class="tile__label">ZEIIN</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5 · ПАРТНЁРЫ. Логотипы — пока надписями; заменить файлами, когда пришлют -->
+  <section class="partners" id="partners">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-t="partners">Партнёры</h2>
+        <a class="link" id="partnerLink" href="#" hidden data-t="becomePartner">Стать партнёром</a>
+      </div>
+      <ul class="logos">
+        <li>kino.kz</li>
+        <li>Ticketon</li>
+        <li>Almaty Arena</li>
+        <li>Barys Arena</li>
+        <li>Freedom</li>
+        <li>Kaspi</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 · РЕГИСТРАЦИЯ ФАНАТОВ: почта → код из письма (POST /api/fan/code, /api/fan/verify) → телефон и возраст (PATCH /api/fan/me) -->
+  <section class="join" id="join">
+    <div class="wrap join__grid">
+      <div class="join__text">
+        <h2 class="h2" data-t="joinH">Регистрация</h2>
+        <p class="lead" data-t="joinP"></p>
+      </div>
+      <form class="form" id="joinForm" novalidate>
+        <label class="field"><span data-t="email">Почта</span><input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="name@mail.kz"></label>
+        <div class="form__row">
+          <label class="field"><span data-t="phone">Телефон</span><input type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7"></label>
+          <label class="field field--age"><span data-t="age">Возраст</span><input type="number" name="age" inputmode="numeric" min="10" max="99"></label>
+        </div>
+        <label class="check"><input type="checkbox" name="newsletter" checked><span data-t="newsShort"></span></label>
+        <label class="check"><input type="checkbox" name="consent" required><span id="joinConsent"></span></label>
+        <button class="btn btn--dark" type="submit" data-t="register">Зарегистрироваться</button>
+        <p class="form__msg" role="status"></p>
+      </form>
+      <form class="form" id="joinCode" novalidate hidden>
+        <p class="lead" style="margin:0"><span data-t="codeTo"></span> <b id="joinTo"></b></p>
+        <label class="field"><span data-t="codeLbl">Код из письма</span><input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required></label>
+        <button class="btn btn--dark" type="submit" data-t="confirm">Подтвердить</button>
+        <p class="form__msg" role="status"></p>
+      </form>
+      <div class="form" id="joinDone" hidden>
+        <p class="lead" style="margin:0" data-t="joined"></p>
+        <a class="btn btn--dark" href="account.html" data-t="toAccount">В кабинет</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="preview.js"></script>
+<script src="core.js?v=13"></script>
+<script src="home.js?v=7"></script>
+</body>
+</html>

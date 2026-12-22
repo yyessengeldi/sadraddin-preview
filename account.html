@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-tt="account">Кабинет — Sadraddin</title>
+<meta name="description" content="Кабинет фаната Sadraddin: билеты, заказы мерча, избранное и профиль.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&subset=cyrillic,cyrillic-ext&display=swap">
+<link rel="stylesheet" href="d7.css?v=22">
+<link rel="stylesheet" href="account.css?v=5">
+<link rel="stylesheet" href="mobile.css?v=1">
+</head>
+<!--
+  d7 · Кабинет фаната (12.12.2026), раскладка по скриншоту пользователя:
+  слева — аватар, имя, почта, карточка ближайшего концерта, меню; справа — выбранный раздел.
+  Вход — по коду на почту, как в рабочем сайте (POST /api/fan/code → /api/fan/verify).
+  В макете код не отправляется: подходит любой из 6 цифр, «аккаунт» хранится в localStorage.
+  Разделы — хеш: #tickets, #orders, #favorites, #profile.
+-->
+<body class="acc-page">
+<a class="skip" href="#main" data-t="skip">К содержимому</a>
+
+<header class="top" id="top">
+  <nav class="top__l" data-t-al="sections" aria-label="Разделы">
+    <a href="songs.html" data-t="music">Песни</a>
+    <a href="shop.html" data-t="shop">Магазин</a>
+  </nav>
+  <a class="top__mark" href="index.html" data-t-al="toTopAria" aria-label="Sadraddin — на главную"><i class="sar"></i></a>
+  <nav class="top__r" data-t-al="accNav" aria-label="Аккаунт">
+    <a href="account.html" class="is-here" aria-current="page" data-t="account">Кабинет</a>
+  </nav>
+</header>
+
+<main id="main" class="acc">
+
+  <!-- ВХОД -->
+  <section class="login wrap" id="login" hidden>
+    <div class="login__img"><img src="img/p6.jpg" alt="Sadraddin" loading="eager"></div>
+    <div class="login__box">
+      <p class="cap login__cap" data-t="fanCab">Кабинет фаната</p>
+      <h1 class="login__h" data-t="signIn">Вход</h1>
+      <p class="login__lead" data-t="loginLead"></p>
+
+      <form class="form" id="fEmail" novalidate>
+        <label class="field"><span data-t="email">E-mail</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.kz" required></label>
+        <label class="check"><input type="checkbox" name="consent" required><span id="consentTxt"></span></label>
+        <p class="err" id="eEmail" role="alert"></p>
+        <button class="btn btn--dark form__btn" type="submit" data-t="getCode">Получить код</button>
+      </form>
+
+      <form class="form" id="fCode" novalidate hidden>
+        <p class="form__sent"><span data-t="codeTo">Код отправлен на</span> <b id="sentTo"></b>. <button class="txt" type="button" id="chEmail" data-t="changeMail">Изменить</button></p>
+        <label class="field"><span data-t="codeLbl">Код из письма</span><input class="code" type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000" required></label>
+        <p class="err" id="eCode" role="alert"></p>
+        <button class="btn btn--dark form__btn" type="submit" data-t="signInBtn">Войти</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- КАБИНЕТ -->
+  <section class="cab wrap" id="cab" hidden>
+    <aside class="side">
+      <div class="who">
+        <span class="who__av" id="av"></span>
+        <div class="who__txt"><p class="who__name" id="whoName"></p><p class="who__mail" id="whoMail"></p></div>
+      </div>
+
+      <a class="next" id="next" href="#" hidden>
+        <img id="nextImg" src="img/p10.jpg" alt="" loading="lazy">
+        <i class="sar" aria-hidden="true"></i>
+        <span class="next__txt"><b id="nextT"></b><small id="nextS"></small></span>
+        <span class="next__go" aria-hidden="true">→</span>
+      </a>
+
+      <nav class="menu" data-t-al="accMenu" aria-label="Кабинет">
+        <a href="#tickets" data-v="tickets"><svg viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg><span data-t="myTickets">Мои билеты</span><em id="nT"></em></a>
+        <a href="#orders" data-v="orders"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-t="myOrders">Заказы мерча</span><em id="nO"></em></a>
+        <a href="#favorites" data-v="favorites"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span data-t="wish">Избранное</span><em id="nF"></em></a>
+        <a href="#profile" data-v="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span data-t="profile">Профиль</span><em></em></a>
+        <i class="menu__sep" aria-hidden="true"></i>
+        <button type="button" id="logout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg><span data-t="logout">Выйти из аккаунта</span><em></em></button>
+      </nav>
+    </aside>
+
+    <div class="pane" id="pane" aria-live="polite">
+      <button class="back" type="button" id="back">← <span data-t="account">Кабинет</span></button>
+      <h1 class="pane__h" id="paneH"></h1>
+      <div class="pane__body" id="paneBody"></div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="preview.js"></script>
+<script src="core.js?v=13"></script>
+<script src="ticket-pdf.js?v=4"></script>
+<script src="account.js?v=4"></script>
+</body>
+</html>

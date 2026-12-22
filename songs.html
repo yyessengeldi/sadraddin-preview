@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title data-tt="music">Песни — Sadraddin</title>
+<meta name="description" content="Все песни Sadraddin: альбом ZEIIN, синглы и ссылки на Spotify, Apple Music, Яндекс Музыку и YouTube.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&subset=cyrillic,cyrillic-ext&display=swap">
+<link rel="stylesheet" href="d7.css?v=22">
+<link rel="stylesheet" href="songs.css?v=3">
+<link rel="stylesheet" href="mobile.css?v=1">
+</head>
+<!--
+  d7 · Песни (12.12.2026). Механика — из промпта пользователя (кольцо объектива, вид сверху),
+  переделана под музыку: огромная виниловая пластинка, видна только верхняя дуга.
+  Обложки стоят на дуге и крутятся вместе с ней; прокрутка, колесо или перетаскивание
+  подвозят следующую песню справа. Клик по обложке — шторка с площадками.
+  Пластинка рисуется на двух canvas: неподвижный диск (один раз при resize)
+  и вращающийся слой (надпись по краю, номера песен) — только когда меняется поворот.
+-->
+<body class="songs-page">
+<a class="skip" href="#main" data-t="skip">К содержимому</a>
+
+<header class="top" id="top">
+  <nav class="top__l" data-t-al="sections" aria-label="Разделы">
+    <a href="songs.html" class="is-here" aria-current="page" data-t="music">Песни</a>
+    <a href="shop.html" data-t="shop">Магазин</a>
+  </nav>
+  <a class="top__mark" href="index.html" data-t-al="toTopAria" aria-label="Sadraddin — на главную"><i class="sar"></i></a>
+  <nav class="top__r" data-t-al="accNav" aria-label="Аккаунт">
+    <a href="account.html" data-t="account">Кабинет</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- 1 · ПЛАСТИНКА (закреплённая прокрутка) -->
+  <section class="rec" id="rec" data-t-al="recAria" aria-label="Новые песни">
+    <div class="rec__stage" id="stage">
+      <canvas class="rec__disc" id="disc" aria-hidden="true"></canvas>
+      <canvas class="rec__ring" id="ring" aria-hidden="true"></canvas>
+      <div class="rec__items" id="items"></div>
+      <div class="rec__shade" aria-hidden="true"></div>
+
+      <div class="rec__needle" aria-hidden="true"><i></i><b id="year">2026</b></div>
+
+      <div class="rec__copy" id="copy" aria-live="polite">
+        <p class="rec__idx"><span id="idxA">01</span><i><b id="idxBar"></b></i><span id="idxB">08</span></p>
+        <h1 class="rec__title"><span id="title"></span></h1>
+        <p class="rec__sub cap" id="sub"></p>
+        <p class="rec__desc" id="desc"></p>
+        <ul class="rec__chips" id="chips"></ul>
+        <div class="rec__buy" id="buy">
+          <button class="btn btn--dark" id="listen" type="button" data-t="listen">Слушать</button>
+          <a class="link" id="clip" href="#" target="_blank" rel="noopener" data-t="watchClip">Смотреть клип</a>
+        </div>
+      </div>
+
+      <nav class="rec__dots" id="dots" data-t-al="onDisc" aria-label="Песни на пластинке"></nav>
+      <a class="rec__all cap" href="#all" data-t="allSongs">Все песни</a>
+      <p class="rec__hint cap" id="hint" data-t="recHint">⟷ Крутите колесом или тащите пластинку</p>
+      <div class="rec__cursor" id="cursor" aria-hidden="true"><i></i><span data-t="listen">Слушать</span></div>
+    </div>
+  </section>
+
+  <!-- 2 · ВСЕ ПЕСНИ -->
+  <section class="all" id="all">
+    <div class="wrap all__head">
+      <h2 class="h2" data-t="allSongs">Все песни</h2>
+      <p class="cap" id="allCount"></p>
+    </div>
+    <div class="wrap all__cols" id="cols"></div>
+  </section>
+</main>
+
+<!-- ШТОРКА: площадки -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="dName" role="dialog" aria-modal="true">
+  <button class="drawer__x" id="dClose" type="button" data-t-al="close" aria-label="Закрыть">✕</button>
+  <div class="drawer__in" id="dIn">
+    <p class="cap drawer__lbl" id="dLbl"></p>
+    <div class="plate" id="plate">
+      <div class="plate__tilt" id="plateTilt">
+        <span class="plate__vinyl" aria-hidden="true"><img id="dLabel" alt=""></span>
+        <img class="plate__cover" id="dCover" alt="">
+      </div>
+    </div>
+    <h2 class="drawer__name" id="dName"></h2>
+    <p class="drawer__meta" id="dMeta"></p>
+    <p class="cap drawer__h" data-t="listenOn">Слушать на</p>
+    <ul class="plat" id="dPlat"></ul>
+    <div id="dTracks"></div>
+    <div id="dVideo"></div>
+  </div>
+</aside>
+
+<footer class="foot" id="foot"></footer>
+
+<script src="preview.js"></script>
+<script src="core.js?v=13"></script>
+<script src="songs.js?v=2"></script>
+</body>
+</html>
